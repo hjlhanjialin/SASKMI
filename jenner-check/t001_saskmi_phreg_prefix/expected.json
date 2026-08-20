@@ -1,0 +1,15 @@
+{
+  "_captured_at": "2026-08-20T00:00:00Z",
+  "_captured_run_id": "r_ab36e50e5480486faf6c2d039b7a7d21",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote Gnstudy (40 rows, 5 columns).",
+    "NOTE: PROC PHREG BASELINE output written to g",
+    "NOTE: Wrote gg (54 rows, 6 columns).",
+    "NOTE: PROC PRINT completed: 20 observations printed, 6 variables",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
