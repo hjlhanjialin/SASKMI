@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_saskmi_phreg_prefix",
+  "source_file": "SASKMI.sas",
+  "source_blob_sha": "a4737f1ebb458262c556a352be30a7ef3a2b49fd",
+  "source_commit": "23e379df4fe2fb671d34db4c71d3db2cbb21ef4d",
+  "notes": "Prefix extraction of the %SASKMI macro's non-PROC-IML logic (lines ~33-89 of SASKMI.sas): the two %abort cancel validity gates, the censoring-time PROC SQL queries, the _id-tagging and event-recoding DATA steps (x_x/xx/xxx/x), the PROC PHREG BASELINE ... METHOD=FH baseline-survival step, and the DATA/PROC SORT combining g/g1 into gg. Scoped down from a full end-to-end macro call because the macro's second PROC IML block (line 141, x = repeat({0 0 0}, n)) hits an unconditional Jenner engine bug in the 2-arg REPEAT(x, freq) form -- filed as set/ test 468236 (EastAgile/jenner-language PR #19321, auto-merged; fix not yet on production API). This prefix never reaches PROC IML at all, so it is unaffected by that bug or by the data-dependent CALL SYMPUTX gap (set/ test 468235, PR #19320). Confirmed PROC PHREG produces real, non-trivial baseline survival output (54 rows in gg, surv range 0.106-1.0, mean 0.709) -- not silently empty. Two POSTs to /v1/run produced byte-identical output and diagnostics; log matched after ignoring elapsed/wall/cpu timing lines. This note is internal provenance only; do not surface the IML bug or the discarded full-macro attempt in the PR body."
+}
